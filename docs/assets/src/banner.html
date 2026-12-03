@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:520px;overflow:hidden;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#fff;position:relative;
+ background:radial-gradient(900px 520px at 82% 8%,#2f7bff55,transparent 60%),radial-gradient(700px 420px at 0% 100%,#0b4fe044,transparent 60%),linear-gradient(135deg,#070d1a,#0b1a3a 60%,#0d2a66)}
+.copy{position:absolute;left:80px;top:100px;width:640px}
+.logo{display:flex;align-items:center;gap:20px}
+.logo svg{width:84px;height:84px;filter:drop-shadow(0 10px 24px #2f7bff99)}
+h1{font-size:84px;font-weight:800;letter-spacing:-2px;background:linear-gradient(90deg,#fff,#bcd6ff);-webkit-background-clip:text;color:transparent}
+.tag{margin-top:26px;font-size:34px;font-weight:700;color:#dbe8ff}
+.sub{margin-top:14px;font-size:22px;line-height:1.45;color:#9db6e0}
+.chips{margin-top:30px;display:flex;gap:12px}
+.chips span{border:1px solid #ffffff30;background:#ffffff12;border-radius:999px;padding:9px 18px;font-size:17px;font-weight:600;color:#dbe8ff}
+
+/* 3D iPhone: a stack of frame slices gives the body real thickness under CSS perspective */
+.stage{position:absolute;left:700px;top:0;width:580px;height:520px;perspective:1500px;perspective-origin:50% 40%}
+.phone{--w:204px;--h:442px;position:absolute;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.phone .slice{position:absolute;inset:0;border-radius:40px;background:linear-gradient(135deg,#9aa3b2,#4b5361 40%,#2a2f39 70%,#6b7482)}
+.phone .face{position:absolute;inset:0;border-radius:40px;background:linear-gradient(135deg,#c7cdd8,#6f7886 35%,#323844 65%,#8a93a2);padding:8px;
+  box-shadow:inset 0 0 0 1.5px #ffffff55,inset 0 0 0 3.5px #0a0e16}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#000}
+.screen{background:#f1eee6}
+.screen img{position:absolute;left:0;top:26px;width:100%;height:calc(100% - 26px);object-fit:cover}
+.island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#000}
+.glare{position:absolute;inset:0;border-radius:32px;background:linear-gradient(115deg,#ffffff38 0%,#ffffff00 32%,#ffffff00 70%,#ffffff18 100%);pointer-events:none}
+.btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#4b5361,#9aa3b2)}
+.shadow{position:absolute;width:var(--w);height:36px;left:0;bottom:-40px;background:radial-gradient(closest-side,#000a,#0000);transform:rotateX(90deg) translateZ(-4px);filter:blur(6px)}
+.a{left:96px;top:36px;transform:rotateY(24deg) rotateX(5deg) rotateZ(-3deg)}
+.b{left:330px;top:50px;transform:rotateY(-20deg) rotateX(5deg) rotateZ(3deg)}
+</style>
+<div class="copy">
+ <div class="logo">
+  <svg viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f94ff"/><stop offset="1" stop-color="#0b4fe0"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#g)"/><path d="M48 17 L71 77 L48 64 L25 77 Z" fill="#fff" stroke-linejoin="round"/></svg>
+  <h1>Arah</h1>
+ </div>
+ <div class="tag">Navigate Malaysia, privately.</div>
+ <div class="sub">Navigation that runs in your phone's browser.<br>No account, no login, no saved trips.</div>
+ <div class="chips"><span>PWA</span><span>Bahasa Melayu &amp; English</span><span>Open source</span></div>
+</div>
+<div class="stage">
+ <div class="phone a" id="pa"></div>
+ <div class="phone b" id="pb"></div>
+</div>
+<script>
+const build=(id,src)=>{
+  const p=document.getElementById(id);
+  let h='<div class="shadow"></div>';
+  for(let z=-1;z>=-14;z--) h+=`<div class="slice" style="transform:translateZ(${z}px)"></div>`;
+  h+=`<div class="btn" style="left:-3px;top:90px;height:28px;transform:translateZ(-6px)"></div><div class="btn" style="left:-3px;top:130px;height:46px;transform:translateZ(-6px)"></div><div class="btn" style="left:-3px;top:186px;height:46px;transform:translateZ(-6px)"></div><div class="btn" style="right:-3px;top:150px;height:70px;transform:translateZ(-6px)"></div>`;
+  h+=`<div class="face" style="transform:translateZ(0)"><div class="screen"><img src="${src}"><div class="island"></div><div class="glare"></div></div></div>`;
+  p.innerHTML=h;
+};
+build('pa','../screens/route.png');
+build('pb','../screens/drive.png');
+</script>
